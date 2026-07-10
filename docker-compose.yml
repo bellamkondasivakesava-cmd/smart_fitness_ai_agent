@@ -1,0 +1,20 @@
+version: '3.8'
+
+services:
+  fitness-agent:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    container_name: flexpulse-fitness-agent
+    ports:
+      - "8000:8000"
+    environment:
+      - DATABASE_URL=sqlite:///../database/fitness.db
+      - MODELS_DIR=../models
+      - PORT=8000
+      - GEMINI_API_KEY=${GEMINI_API_KEY:-}
+    volumes:
+      - fitness-db:/project/database
+
+volumes:
+  fitness-db:
