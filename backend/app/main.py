@@ -45,14 +45,17 @@ def startup_event():
     except Exception as e:
         print(f"ERROR: Failed to load models during startup: {e}")
 
-@app.get("/", tags=["General"])
-def read_root():
-    return {
-        "status": "online",
-        "message": "Welcome to the AI Gym Exercise Classification Agent API",
-        "documentation": "/docs",
-        "timestamp": datetime.datetime.utcnow().isoformat()
-    }
+# Register API root welcome message only if React production assets are not present
+frontend_dist_check = os.path.abspath(os.path.join(os.path.dirname(__file__), "..", "..", "frontend", "dist"))
+if not os.path.exists(frontend_dist_check):
+    @app.get("/", tags=["General"])
+    def read_root():
+        return {
+            "status": "online",
+            "message": "Welcome to the AI Gym Exercise Classification Agent API (API-only mode)",
+            "documentation": "/docs",
+            "timestamp": datetime.datetime.utcnow().isoformat()
+        }
 
 @app.get("/health", tags=["General"])
 def health_check():
