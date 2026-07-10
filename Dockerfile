@@ -26,7 +26,6 @@ RUN pip install --no-cache-dir -r requirements.txt
 # Copy backend application, models, and directory structure
 COPY backend/app/ ./backend/app/
 COPY models/ ./models/
-COPY database/ ./database/
 
 # Copy built React frontend assets
 COPY --from=frontend-builder /frontend/dist ./frontend/dist
